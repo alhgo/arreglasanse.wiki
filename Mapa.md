@@ -1,4 +1,4 @@
-La aplicación se basa en la API de Google Maps, para lo cual es necesario adquirir una Clave de desarrollador válida.
+La aplicación se basa en la API de Google Maps, para lo cual es necesario adquirir una [Clave de desarrollador](https://developers.google.com/maps/documentation/javascript/get-api-key?hl=es-419) válida.
 
 Toda la información, tanto los datos del mapa, como las marcas a insertar y sus categorías, se construye a través de la clase independiente "map" incluida en el archivo "includes/libs/map.php" y muestra los resultados en el archivo JSON "includes/mapJson.php", el cuál es leído desde la librería javascript "js/map.js"
 
