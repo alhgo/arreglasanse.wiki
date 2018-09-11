@@ -34,5 +34,111 @@ Los datos devueltos (y sus valores por defecto son) son:
 
 
 ### Archivo JSON
-Llamando al archivo "includes/mapJson.php" se obtiene un archivo en formato JSON con todas las marcas, en el orden correcto e indicando las que deben ser ocultas.
+Llamando al archivo "includes/mapJson.php" se obtiene un archivo en formato JSON con todas las marcas, en el orden correcto e indicando las que deben ser ocultas. Este archivo devuelve los datos de configuración del mapa, así como las categorías y las marcas siguiendo los criterios especificados. Estos datos serán usados para construir el mapa y la barra lateral del navegador. Ejemplo de archivo JSON devuelto:
+
+```
+{
+    "config": {
+        "apiKey": "APIKEYDELAMAPA",
+        "lat": 40.554,
+        "lng": -3.625,
+        "zoom": 14
+    },
+    "cats": [
+        {
+            "id_cat": 5,
+            "order": 2,
+            "name": "Limpieza",
+            "icon": "limpieza.png"
+        },
+        {
+            "id_cat": 8,
+            "order": 3,
+            "name": "Parques y zonas verdes",
+            "icon": "parques.png"
+        },
+        {
+            "id_cat": 6,
+            "order": 4,
+            "name": "Sanidad y servicios",
+            "icon": "servicios.png"
+        },
+        {
+            "id_cat": 9,
+            "order": 5,
+            "name": "Movilidad, transporte y aparcamiento",
+            "icon": "movilidad.png"
+        },
+        {
+            "id_cat": 10,
+            "order": 6,
+            "name": "Ruido",
+            "icon": "ruido.png"
+        },
+        {
+            "id_cat": 12,
+            "order": 7,
+            "name": "Educaci\u00f3n y cultura",
+            "icon": "cultura.png"
+        },
+        {
+            "id_cat": 11,
+            "order": 8,
+            "name": "Deportes",
+            "icon": "deportes.png"
+        },
+        {
+            "id_cat": 7,
+            "order": 9,
+            "name": "Otros",
+            "icon": "otros.png"
+        }
+    ],
+    "marks_config": {
+        "order": "time_updated",
+        "order_type": "DESC",
+        "hide": [],
+        "ant": 4,
+        "solved": "show"
+    },
+    "marks": [
+        {
+            "id_mark": 2,
+            "id_cat": 7,
+            "lat": "40.56570",
+            "lng": "-3.62330",
+            "tit": "Segunda marca",
+            "descr": "Esta es la segunda incidencia",
+            "image": "default.jpg",
+            "icon": "s-otros.png",
+            "updated": 1535213406,
+            "time_solved": 1351166313,
+            "ant": 0,
+            "agree": 1,
+            "comments": 0,
+            "hidden": false
+        },
+        {
+            "id_mark": 1,
+            "id_cat": 6,
+            "lat": "40.56500",
+            "lng": "-3.62570",
+            "tit": "Primera marca",
+            "descr": "Esta es la descripci\u00f3n de la incidencia",
+            "image": "default.jpg",
+            "icon": "servicios.png",
+            "updated": 1351166013,
+            "time_solved": null,
+            "ant": 2,
+            "agree": 5,
+            "comments": 2,
+            "hidden": true
+        }
+    ]
+}
+```
+
+Al llamarlo, se le pueden pasar parámetros como criterio de búsqueda, tipo de búsqueda (ASC ó DESC), antigüedad a mostrar, categorías a ocultar, etc. Ejemplo:
+
+`http://arreglasanse.com/includes/mapJson.php?order=agree&order_type=DESC`
 
