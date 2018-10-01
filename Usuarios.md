@@ -16,15 +16,16 @@ El atributo "user_data" devuelve un array con todos los datos del usuario:
 Array
 (
     [id_user] => 1
-    [admin] => 1
-    [time_confirmed] => 0
+    [fb_token] => TokenDeFirebase
+    [admin] => 1 //1 para administrador 0 para usuario normal
+    [time_confirmed] => 0 //timedate de la confirmación
     [name] => Álvaro Holguera
     [username] => alhgo
-    [birth] => 0
+    [birth] => 0 //año de nacimiento
     [avatar] => 
     [password] => 3377437e35aa5c8574fa04f33ce23e10
     [password_recall] => 
-    [email] => correo@laultimapregunta.com
+    [email] => correo@delusuario.com
     [descr] => Administrador del sitio
     [ident] => 
     [send_mail_com] => 0
