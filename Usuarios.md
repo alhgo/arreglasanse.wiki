@@ -5,7 +5,7 @@ Hay toda una clase dedicada a la gestión de usuarios. Aquí se describen sus fu
 Podemos declararla en cualquier momento. Si el usuario está logeado, devolverá todos sus datos en un array dentro de la propiedad "user_data". Ejemplo:
 
 ```
-$user = new User;
+$user = new Users;
 if($user->logged){ 
    echo $user->user_data['username'];
 }
