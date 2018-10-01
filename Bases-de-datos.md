@@ -130,7 +130,11 @@ Una vez iniciada, podemos hacer cualquier operación. Por ejemplo:
 
 **Obtener el registro de una ubicación predeterminada:**
 
-`$reference = $database->getReference('path/to/child/location');`
+```
+$reference = $database->getReference('path/to/child/location');
+$value = $reference->getValue();
+print_r($value);
+```
 
 **Insertar un registro y obtener el ID:**
 
