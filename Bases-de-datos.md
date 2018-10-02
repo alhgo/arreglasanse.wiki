@@ -255,38 +255,3 @@ $newPost = $database
 $key = $newPost->getKey();
 ```
 
-
-## Autenticación
-
-Firebase tiene varios sistemas de autenticación para evitar que personas no autorizadas lean y/o escriban en la base de datos.
-
-Aunque soporta sistemas de logeo mediante terceros (google, facebook, etc.), para las APIs de la plataforma se debe usar el sistema mediante contraseña:
-
-[https://firebase.google.com/docs/auth/web/password-auth](https://firebase.google.com/docs/auth/web/password-auth)
-
-Una vez logeado, podemos obtener sus datos o administrarlo:
-
-[https://firebase.google.com/docs/auth/web/manage-users](https://firebase.google.com/docs/auth/web/manage-users)
-
-En la consola de Firebase se creará un usuario administrador que será el único autorizado a escribir en ciertas partes de la base de datos. Ese usuario, identificado por un correo y una contraseña para su logeo, tendrá un UID que le identifique en las reglas de la base de datos.
-
-Existe un usuario creado que tiene acceso de escritura a toda la base de datos, que es el que se logea al entrar en el Panel de Administración. Sus datos están almacenados en el archivo de configuración y corresponden a los datos proporcionados por Firebase (sus claves y tokens).
-
-Por otro lado, para la lectura y escritura en tiempo real, el Panel de Control siempre se logea con el usuario que tiene ID: SLD7PZ26pmVioiacms4h66BH1gr2. De esta forma podemos crear reglas específicas para él. Ejemplo:
-
-> "live_channels": {
->         ".read": true,
->         ".write" : "auth.uid == 'SLD7PZ26pmVioiacms4h66BH1gr2'" 
->       },
-
-
-
-Esos datos también son los que utiliza la librería PHP de firebase para conectarse (permitiendo usarse en cualquier script php de la página)
-
-Por otro lado, para asegurarnos que solo los usuarios logeados pueden escribir en su correspondiente sección de la página (ej.- users/[token de usuario]/stats), se ha creado una regla que da acceso de lectura y escritura al usuario logeado con su token (además del administrador):
-
-
-
-Más info sobre reglas en:
-
-[https://firebase.google.com/docs/reference/security/database/](https://firebase.google.com/docs/reference/security/database/)
