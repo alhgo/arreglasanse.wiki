@@ -29,7 +29,7 @@ Los datos devueltos (y sus valores por defecto son) son:
 * Order: orden de las markas ('time_updated')
 * Order_type ('DESC')
 * Hide: categorías a ocultar en un array (array vacío)
-* Ant: antigüedad de las marcas (5 -> todas)
+* Ant: antigüedad de las marcas (5 -> todas (def) / 4 -> 1 año / 3 -> 6 meses / 2 -> 3 meses / 1 -> 1 mes / 0 -> 1 semana)
 * Solved: mostrar y ocultar las marcas resueltas ('show')
 
 
