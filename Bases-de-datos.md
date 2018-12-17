@@ -94,6 +94,13 @@ Ir a "Generar una nueva clave privada" y descargar el archivo JSON con los datos
 
 `c::set('fb.jsonFile','google-service-account.json'); `
 
+Esto debe acompañarse de la configuración de la clave secreta del proyecto: 
+
+Console de Firebase -> Configuración del proyecto -> Cuentas de servicio -> Secretos de la Base de datos
+
+Ese dato lo añadiremos al archivo de configuración también:
+
+c::set('fb.token','CLAVESECRETA'); 
 
 ### Crear un token para Firbase
 
