@@ -84,6 +84,17 @@ https://firebase.google.com/docs/auth/web/custom-auth?hl=es-419
 
 Para ello debemos generar un token válido a partir del ID de firebase, el cual se generó al insertar el usuario y quedó almacenado en nuestra base de datos. A partir de él, podremos logearnos utilizando la función "_signInWithCustomToken_" y recuperar ese ID para actualizar los datos.
 
+### Obtener las claves del servidor
+
+Antes de comenzar, debemos crear unas claves válidas para nuestro proyecto:
+
+https://console.firebase.google.com/project/_/settings/serviceaccounts/adminsdk?authuser=0
+
+Ir a "Generar una nueva clave privada" y descargar el archivo JSON con los datos. Ese es el archivo que se guardará en la carpeta "includes" con el nombre que indiquemos en el archivo de configuración 
+
+`c::set('fb.jsonFile','google-service-account.json'); `
+
+
 ### Crear un token para Firbase
 
 Usando la librería PHP y la clase _createCustomToken_, podemos generar un token válido que usaremos para loegearnos:
