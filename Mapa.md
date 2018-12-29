@@ -104,6 +104,7 @@ Llamando al archivo "includes/mapJson.php" se obtiene un archivo en formato JSON
     "marks": [
         {
             "id_mark": 2,
+            "id_usr": 1,
             "id_cat": 7,
             "lat": "40.56570",
             "lng": "-3.62330",
@@ -120,6 +121,7 @@ Llamando al archivo "includes/mapJson.php" se obtiene un archivo en formato JSON
         },
         {
             "id_mark": 1,
+            "id_usr": 5,
             "id_cat": 6,
             "lat": "40.56500",
             "lng": "-3.62570",
