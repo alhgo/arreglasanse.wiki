@@ -73,6 +73,13 @@ Tutoriales de uso de Firebase:
 
 [https://www.firebase.com/docs/web/guide/](https://www.firebase.com/docs/web/guide/)
 
+Para poder conectarse mediante PHP, es necesario descargar el archivo de configuración en formato JSON:
+
+`Panel de Control de FB -> Configuración del proyecto -> Cuentas de servicio -> SDK de Firebase -> generar nueva clave`
+
+Y en el archivo de configuración (pueden ser diferentes dependiendo del dominio) indicar su nombre:
+
+`c::set('fb.jsonFile','nombreDelArchivoDescargado.json');`
 
 ## Ejemplo de uso de Firebase (javascript)
 
