@@ -73,13 +73,25 @@ Tutoriales de uso de Firebase:
 
 [https://www.firebase.com/docs/web/guide/](https://www.firebase.com/docs/web/guide/)
 
-Para poder conectarse mediante PHP, es necesario descargar el archivo de configuración en formato JSON:
+### Archivo de configuración y Clave Secreta
+
+Antes de comenzar, debemos crear unas claves válidas para nuestro proyecto:
+
+https://console.firebase.google.com/project/_/settings/serviceaccounts/adminsdk?authuser=0
 
 `Panel de Control de FB -> Configuración del proyecto -> Cuentas de servicio -> SDK de Firebase -> generar nueva clave`
 
-Y en el archivo de configuración (pueden ser diferentes dependiendo del dominio) indicar su nombre:
+Ir a "Generar una nueva clave privada" y descargar el archivo JSON con los datos. Ese es el archivo que se guardará en la carpeta "includes" con el nombre que indiquemos en el archivo de configuración (pueden ser diferentes dependiendo del dominio):
 
 `c::set('fb.jsonFile','nombreDelArchivoDescargado.json');`
+
+Esto debe acompañarse de la configuración de la clave secreta del proyecto: 
+
+Console de Firebase -> Configuración del proyecto -> Cuentas de servicio -> Secretos de la Base de datos
+
+Ese dato lo añadiremos al archivo de configuración también:
+
+c::set('fb.token','CLAVESECRETA'); 
 
 ## Ejemplo de uso de Firebase (javascript)
 
@@ -91,25 +103,9 @@ https://firebase.google.com/docs/auth/web/custom-auth?hl=es-419
 
 Para ello debemos generar un token válido a partir del ID de firebase, el cual se generó al insertar el usuario y quedó almacenado en nuestra base de datos. A partir de él, podremos logearnos utilizando la función "_signInWithCustomToken_" y recuperar ese ID para actualizar los datos.
 
-### Obtener las claves del servidor
+### Crear un token para Firebase
 
-Antes de comenzar, debemos crear unas claves válidas para nuestro proyecto:
-
-https://console.firebase.google.com/project/_/settings/serviceaccounts/adminsdk?authuser=0
-
-Ir a "Generar una nueva clave privada" y descargar el archivo JSON con los datos. Ese es el archivo que se guardará en la carpeta "includes" con el nombre que indiquemos en el archivo de configuración 
-
-`c::set('fb.jsonFile','google-service-account.json'); `
-
-Esto debe acompañarse de la configuración de la clave secreta del proyecto: 
-
-Console de Firebase -> Configuración del proyecto -> Cuentas de servicio -> Secretos de la Base de datos
-
-Ese dato lo añadiremos al archivo de configuración también:
-
-c::set('fb.token','CLAVESECRETA'); 
-
-### Crear un token para Firbase
+**NOTA:** este token se genera automáticamente mediante la clase USER y puede ser recuperado en cualquier momento mediante _$user->user_data['custom_token']_;
 
 Usando la librería PHP y la clase _createCustomToken_, podemos generar un token válido que usaremos para loegearnos:
 
