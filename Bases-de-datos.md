@@ -65,9 +65,32 @@ Para inicializarla:
 
 [https://firebase.google.com/docs/web/setup](https://firebase.google.com/docs/web/setup)
 
-Una vez hemos incluido el código que inicializa la APP, podemos crear en cualquier momento la referencia a la base de datos (o a cualquier de sus apuntes). Ejemplo de llamada a un apunte de evento a partir de su token:
+Tal y como recomienda Firebase, es mejor incluir solo las funcionalidades que se van a usar, en este caso la app obligatoria, el uso de bases de datos y los métodos para autenticarse. Se añaden en el snippet header:
 
-`var eventRef = firebase.database().ref('events/<?php echo $token ?>');`
+```
+        <!--Firebase-->
+	<script src="https://www.gstatic.com/firebasejs/5.4.0/firebase-app.js"></script>
+	<script src="https://www.gstatic.com/firebasejs/5.4.0/firebase-auth.js"></script>
+	<script src="https://www.gstatic.com/firebasejs/5.4.0/firebase-database.js"></script>
+```
+Ahora hay que inicializar la APP:
+```
+         // Initialize Firebase
+	  var config = {
+		apiKey: "<?= c::get('fb.apiKey') ?>",
+		authDomain: "<?= c::get('fb.authDomain') ?>",
+		databaseURL: "<?= c::get('fb.databaseURL') ?>",
+		projectId: "<?= c::get('fb.projectId') ?>",
+		storageBucket: "<?= c::get('fb.storageBucket') ?>",
+		messagingSenderId: "<?= c::get('fb.messagingSenderId') ?>"
+	  };
+	  firebase.initializeApp(config);
+          console.log('APP Firebase inicializada');
+```
+
+Una vez inicializada, podemos crear en cualquier momento la referencia a la base de datos (o a cualquier de sus apuntes). Ejemplo de llamada a un usuario a partir de su token:
+
+`var userRef = firebase.database().ref('users/<?= echo $user->user_data['fb_token'] ?>');`
 
 Tutoriales de uso de Firebase:
 
