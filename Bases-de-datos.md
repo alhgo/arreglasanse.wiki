@@ -152,7 +152,15 @@ $customToken = $firebase->getAuth()->createCustomToken($uid);
 ```
 ### Autenticarse en Firebase
 
-Usaremos el sistema de autenticación de Firebase a partir del token generado:
+Usaremos el sistema de autenticación de Firebase a partir del token generado. Una vez logeado, actualizaremos su apunte en la base de datos par indicar cuándo se logeó por última vez.
+
+#### Persistencia de la sesión
+
+Las autenticaciones en FB están configuradas para durar hasta que el usuario se sale mediante _signOut_. Por ello, antes de crear la sesión, deberemos establecer que éstas duren solo hasta que el usuario cierre el navegador (SESSION), tal y como se establece en la documentación de FB:
+
+https://firebase.google.com/docs/auth/web/auth-state-persistence?hl=es-419
+
+Así que antes de abrir una nueva sesión, comprobaremos si el usuario está logeado:
 
 ```
          // Initialize Firebase
@@ -166,15 +174,62 @@ Usaremos el sistema de autenticación de Firebase a partir del token generado:
 	  };
 	  firebase.initializeApp(config);
 		
-	  //Auth 
-	  firebase.auth().signInWithCustomToken('<?= $customToken ?>').catch(function(error) {
-	  // Handle Errors here.
-	  var errorCode = error.code;
-	  var errorMessage = error.message;
-	  // ...
-	});
+	  <?php if($user->logged) : ?> 	
+	
+		//FB Auth. Si no está logeado, lo hacemos
+		var user = firebase.auth().currentUser;
+		firebase.auth().onAuthStateChanged(function(user) {
+			if(user == null) {
+			//Configuramos la persistencia para SESSION
+			//https://firebase.google.com/docs/auth/web/auth-state-persistence?hl=es-419
+			firebase.auth().setPersistence(firebase.auth.Auth.Persistence.SESSION)
+		  .then(function() {
+				console.log('Signed In FB');
+				firebase.auth().signInWithCustomToken('<?= $user->user_data['custom_token'] ?>')
+				.catch(function(error) {
+				// Handle Errors here.
+				var errorCode = error.code;
+				var errorMessage = error.message;
+				if(error)
+				  {
+					  alert(errorCode);
+					  window.location.href = '<?= c::get('site.url') ?>/error.php?error=FirebaseUserLogin&add=errorCode:' + errorCode;
+				  }
+					});
+				});
+			}
+			else{
+				//Añadimos el apunte de logeo
+				uid = user.uid; 
+				var now = Math.floor(Date.now() / 1000);
+				firebase.database().ref('users/' + uid + '/lastLogin').set(now);
+				console.log('FB Last Login:' + ' ' + now);
+			}
+		});
+
+		<?php endif ?>
+
 ```
-Podemos lanzar un evento siempre que el estado de autenicación cambie:
+
+### Logout
+
+Al cerrar la sesión como usuario tiene que hacerlo también enFB. Por eso añadimos el siguiente código en el archivo "logout.php":
+
+```
+<script>
+firebase.auth().signOut().then(function() {
+  	  // Sign-out successful.
+	  console.log('Signed Out');
+	  //Redirigimos
+	window.location.href = '<?= c::get('site.url') ?>';
+	}).catch(function(error) {
+  	  // An error happened.
+	  console.error('Sign Out Error', error);
+	});
+</script>
+```
+
+Podemos lanzar un evento siempre que el estado de autenticación cambie:
 
 ```
       firebase.auth().onAuthStateChanged(function(user) {
