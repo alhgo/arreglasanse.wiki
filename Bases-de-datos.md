@@ -258,7 +258,7 @@ Para asegurarnos de que solo los usuarios leen y escriben en su referencia de fi
 
 https://firebase.google.com/docs/database/security/user-security?hl=es-419
 
-Ejemplo:
+Ejemplo que limita la lectura y escritura dentro de la instancia "users" (fuera de ella se mantienen los permisos totales, lo cual no es recomendable en cualquier caso):
 ```
 {
   "rules": {
@@ -267,7 +267,9 @@ Ejemplo:
         ".read": "$user_id === auth.uid",
         ".write": "$user_id === auth.uid"
       }
-    }
+    },
+    ".read": true,
+    ".write": true
   }
 }
 ```
